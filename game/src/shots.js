@@ -43,6 +43,8 @@ export function applyShot(world, name) {
     // Mid-duel cut: player kite + Darter + Circler, strings crossing with
     // lightning at (607, 552). Kites 50-60% of frame height (zoom 1.5x):
     // player 375px = 52%, Darter 356px = 49%, Circler 375px = 52%.
+    // The bolt is long + thick now (545,455)-(665,640) so the cut is the
+    // visual anchor of the lower centre, not a scratch behind the tails.
     s.shotZoom = 1.5;
     s.round = 2; // RONDE 3 — ANGIN BADAI
     s.roundKills = 2;
@@ -77,14 +79,14 @@ export function applyShot(world, name) {
     s.enemies[1].vx = -60;
     s.enemies[1].vy = 40;
     s.banner = { text: 'SABET! +300', sub: 'CHAIN x2 — potongan rendah ×3', kind: 'cut', life: 9999, maxLife: 9999 };
-    s.lightning = { x1: 567, y1: 492, x2: 647, y2: 612, life: 9999 };
+    s.lightning = { x1: 545, y1: 455, x2: 665, y2: 640, life: 9999 };
     s.shake = 0;
     return {
       frozen: true,
       screen: 'play',
       sparks: [
-        { x: 607, y: 552, color: '#ffd23f', n: 26, speed: 7 },
-        { x: 607, y: 552, color: '#ff8c1a', n: 16, speed: 5 },
+        { x: 607, y: 552, color: '#ffd23f', n: 40, speed: 7 },
+        { x: 607, y: 552, color: '#ff8c1a', n: 24, speed: 5 },
       ],
     };
   }
@@ -125,8 +127,8 @@ export function applyShot(world, name) {
       frozen: true,
       screen: 'play',
       sparks: [
-        { x: 420, y: 420, color: '#ffd23f', n: 12, speed: 5 },
-        { x: 900, y: 460, color: '#ff8c1a', n: 12, speed: 5 },
+        { x: 420, y: 420, color: '#ffd23f', n: 18, speed: 5 },
+        { x: 900, y: 460, color: '#ff8c1a', n: 18, speed: 5 },
       ],
     };
   }
