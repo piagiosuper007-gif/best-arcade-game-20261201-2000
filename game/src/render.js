@@ -315,7 +315,7 @@ export function createRenderer(canvas) {
     ctx.fillStyle = PALETTE.text;
     ctx.font = 'bold 17px ' + FONT;
     ctx.textAlign = 'right';
-    ctx.fillText(`FEATS ${state.feats.size}/8  ·  POWER-UP ${state.powerupsCollected}/6`, W - 18, 104);
+    ctx.fillText(`FEATS ${state.feats.size}/8  ·  POWER-UP ${state.powerupsCollected}/6  ·  TIPIS! x${state.tipisCount}`, W - 18, 104);
     ctx.textAlign = 'left';
 
     // LOG LAYANGAN (event log, left).
@@ -344,13 +344,15 @@ export function createRenderer(canvas) {
     ctx.font = 'bold 54px ' + FONT;
     ctx.strokeStyle = 'rgba(0,0,0,0.6)';
     ctx.lineWidth = 8;
-    ctx.strokeText(b.text, W / 2, 300);
-    ctx.fillText(b.text, W / 2, 300);
+    // Banner sits high (y 200) so it never covers the kites' faces at the
+    // bigger cover zoom — the moment reads above the duel, not on top of it.
+    ctx.strokeText(b.text, W / 2, 200);
+    ctx.fillText(b.text, W / 2, 200);
     if (b.sub) {
       ctx.fillStyle = '#fff3e0';
       ctx.font = 'bold 22px ' + FONT;
-      ctx.strokeText(b.sub, W / 2, 336);
-      ctx.fillText(b.sub, W / 2, 336);
+      ctx.strokeText(b.sub, W / 2, 236);
+      ctx.fillText(b.sub, W / 2, 236);
     }
     ctx.restore();
     ctx.textAlign = 'left';

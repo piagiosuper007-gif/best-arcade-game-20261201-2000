@@ -41,8 +41,9 @@ export function applyShot(world, name) {
   s.shotZoom = 1;
   if (name === 'cover') {
     // Mid-duel cut: player kite + Darter + Circler, strings crossing with
-    // lightning at (607, 552). Kites >=40% of frame height (zoom 1.35x).
-    s.shotZoom = 1.35;
+    // lightning at (607, 552). Kites 50-60% of frame height (zoom 1.5x):
+    // player 375px = 52%, Darter 356px = 49%, Circler 375px = 52%.
+    s.shotZoom = 1.5;
     s.round = 2; // RONDE 3 — ANGIN BADAI
     s.roundKills = 2;
     s.wind = WINDS.find((w) => w.id === 'badai');
@@ -54,8 +55,8 @@ export function applyShot(world, name) {
     s.powerupsCollected = 2;
     s.feats = new Set(['sabet1', 'chain3', 'tipis5']);
     s.log = [
-      { round: 3, text: 'SABET! Darter dipotong +300 (RONDE 3)' },
-      { round: 3, text: 'TIPIS! near-miss +50' },
+      { round: 3, text: 'SABET! Darter dipotong +300 — RENDAH ×3' },
+      { round: 3, text: 'TIPIS! near-miss +50 (ke-3)' },
       { round: 2, text: 'RONDE 2 SELESAI +200' },
       { round: 2, text: 'POWER-UP: BENANG BAJA' },
     ];
