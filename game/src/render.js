@@ -116,15 +116,16 @@ export function createRenderer(canvas) {
     }
     ctx.save();
     ctx.globalAlpha = 0.35;
-    ctx.strokeStyle = PALETTE.lightning;
-    // Thick glow so the cut bolt reads as the visual anchor, not a scratch.
-    ctx.lineWidth = 16;
+    // Gold (not pale yellow) so the bolt reads as cut energy, distinct
+    // from the white strings it strikes between — same v2 size, no clutter.
+    ctx.strokeStyle = PALETTE.gold;
+    ctx.lineWidth = 10;
     ctx.beginPath();
     pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
     ctx.stroke();
     ctx.globalAlpha = 1;
     ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3;
     ctx.beginPath();
     pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
     ctx.stroke();
@@ -533,12 +534,8 @@ export function createRenderer(canvas) {
       drawKite(e.x, e.y, e.size, e.kite, zoom, false);
       if (!e.alive) {
         // Beside the kite (not above it) so the banner never covers it.
-        // Big + outlined so the cut payoff reads at contact-sheet size.
-        ctx.font = 'bold 26px ' + FONT;
-        ctx.strokeStyle = 'rgba(0,0,0,0.65)';
-        ctx.lineWidth = 5;
-        ctx.strokeText('PUTUS!', e.x + (PLAYER.width * e.size * zoom) / 2 + 12, e.y + 8);
-        ctx.fillStyle = 'rgba(255,59,48,0.95)';
+        ctx.fillStyle = 'rgba(255,59,48,0.9)';
+        ctx.font = 'bold 20px ' + FONT;
         ctx.fillText('PUTUS!', e.x + (PLAYER.width * e.size * zoom) / 2 + 12, e.y + 8);
       }
     }
